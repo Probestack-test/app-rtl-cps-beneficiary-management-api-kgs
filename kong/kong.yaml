@@ -131,6 +131,16 @@ plugins:
       credentials: true
       max_age: 3600
       preflight_continue: false
+  - name: acl
+    service: beneficiary-management-api
+    enabled: true
+    protocols:
+      - http
+      - https
+    config:
+      allow:
+        - beneficiary-channels
+      hide_groups_header: true
   - name: correlation-id
     service: beneficiary-management-api
     enabled: true
