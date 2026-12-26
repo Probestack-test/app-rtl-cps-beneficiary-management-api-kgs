@@ -29,7 +29,7 @@ jobs:
       kong_config_path: kong/kong.yaml
       control_plane_name: "Forgeshiftw2k"
       deploy_proxy: kong
-      validate_only: true
+      validate_only: false
       deck_mode: apply
       select_tag: migrated-by:forgeshift-wso2-migrator
       branch_name: ${{ github.ref_name }}

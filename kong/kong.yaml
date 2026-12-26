@@ -1,5 +1,8 @@
 _format_version: "3.0"
 _transform: true
+_info:
+  select_tags:
+    - beneficiary-management-api
 
 ########################################################
 # SERVICES
@@ -22,8 +25,6 @@ services:
           - http
         methods:
           - GET
-        hosts:
-          - httpbin.konghq.com
         paths:
           - /payments/v1/beneficiaries
         strip_path: true
@@ -35,8 +36,6 @@ services:
           - http
         methods:
           - POST
-        hosts:
-          - httpbin.konghq.com
         paths:
           - /payments/v1/beneficiaries
         strip_path: true
@@ -48,10 +47,8 @@ services:
           - http
         methods:
           - GET
-        hosts:
-          - httpbin.konghq.com
         paths:
-          - /payments/v1/beneficiaries/{beneficiaryId}
+          - ~/payments/v1/beneficiaries/[^/]+$
         strip_path: true
         preserve_host: false
         https_redirect_status_code: 426
@@ -61,10 +58,8 @@ services:
           - http
         methods:
           - DELETE
-        hosts:
-          - httpbin.konghq.com
         paths:
-          - /payments/v1/beneficiaries/{beneficiaryId}
+          - ~/payments/v1/beneficiaries/[^/]+$
         strip_path: true
         preserve_host: false
         https_redirect_status_code: 426
@@ -74,8 +69,6 @@ services:
           - http
         methods:
           - POST
-        hosts:
-          - httpbin.konghq.com
         paths:
           - /payments/v1/beneficiaries/verify
         strip_path: true
@@ -94,10 +87,11 @@ plugins:
       - http
       - https
     config:
-      keyNames: apikey
-      keyInHeader: true
-      keyInQuery: true
-      hideCredentials: true
+      key_names:
+        - apikey
+      key_in_header: true
+      key_in_query: true
+      hide_credentials: true
   - name: rate-limiting
     service: beneficiary-management-api
     enabled: true
@@ -108,10 +102,10 @@ plugins:
       minute: 60
       hour: 1000
       policy: local
-      faultTolerant: true
-      hideClientHeaders: false
-      errorCode: 429
-      errorMessage: API rate limit exceeded
+      fault_tolerant: true
+      hide_client_headers: false
+      error_code: 429
+      error_message: API rate limit exceeded
   - name: cors
     service: beneficiary-management-api
     enabled: true
@@ -119,13 +113,34 @@ plugins:
       - http
       - https
     config:
-      origins: "*"
-      methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
-      headers: Accept, Authorization, Content-Type
-      exposedHeaders: X-Auth-Token
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      headers:
+        - Accept
+        - Authorization
+        - Content-Type
+      exposed_headers:
+        - X-Auth-Token
       credentials: true
-      maxAge: 3600
-      preflightContinue: false
+      max_age: 3600
+      preflight_continue: false
+  - name: correlation-id
+    service: beneficiary-management-api
+    enabled: true
+    protocols:
+      - http
+      - https
+    config:
+      header_name: X-Request-ID
+      generator: uuid
+      echo_downstream: true
 
 ########################################################
 # UPSTREAMS + TARGETS
