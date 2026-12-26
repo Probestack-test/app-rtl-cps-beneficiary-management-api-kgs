@@ -1,0 +1,797 @@
+{
+  "info": {
+    "name": "Beneficiary Management API Postman Collection",
+    "description": "Lets banking channels list, add and remove the people and companies a customer pays.\n\nOpenAPI version: 3.0.3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "apikey",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "/payments/v1",
+      "type": "string",
+      "description": "Override with the base URL of the deployed Kong gateway."
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "limit",
+      "value": "",
+      "type": "string",
+      "description": "Highest number of beneficiaries in one answer"
+    }
+  ],
+  "item": [
+    {
+      "name": "List saved beneficiaries",
+      "request": {
+        "method": "GET",
+        "description": "List saved beneficiaries\n\nResponses:\n- 200: Beneficiaries of the customer\n- 400: Response\n- 401: Response\n- 429: Response\n- 500: Response",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/beneficiaries?limit={{limit}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "beneficiaries"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "{{limit}}",
+              "disabled": true,
+              "description": "Highest number of beneficiaries in one answer"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 Beneficiaries of the customer",
+          "originalRequest": {
+            "method": "GET",
+            "description": "List saved beneficiaries\n\nResponses:\n- 200: Beneficiaries of the customer\n- 400: Response\n- 401: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries?limit={{limit}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true,
+                  "description": "Highest number of beneficiaries in one answer"
+                }
+              ]
+            }
+          },
+          "status": "Beneficiaries of the customer",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "400",
+          "originalRequest": {
+            "method": "GET",
+            "description": "List saved beneficiaries\n\nResponses:\n- 200: Beneficiaries of the customer\n- 400: Response\n- 401: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries?limit={{limit}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true,
+                  "description": "Highest number of beneficiaries in one answer"
+                }
+              ]
+            }
+          },
+          "status": "400",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "401",
+          "originalRequest": {
+            "method": "GET",
+            "description": "List saved beneficiaries\n\nResponses:\n- 200: Beneficiaries of the customer\n- 400: Response\n- 401: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries?limit={{limit}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true,
+                  "description": "Highest number of beneficiaries in one answer"
+                }
+              ]
+            }
+          },
+          "status": "401",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "429",
+          "originalRequest": {
+            "method": "GET",
+            "description": "List saved beneficiaries\n\nResponses:\n- 200: Beneficiaries of the customer\n- 400: Response\n- 401: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries?limit={{limit}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true,
+                  "description": "Highest number of beneficiaries in one answer"
+                }
+              ]
+            }
+          },
+          "status": "429",
+          "code": 429,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "500",
+          "originalRequest": {
+            "method": "GET",
+            "description": "List saved beneficiaries\n\nResponses:\n- 200: Beneficiaries of the customer\n- 400: Response\n- 401: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries?limit={{limit}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "{{limit}}",
+                  "disabled": true,
+                  "description": "Highest number of beneficiaries in one answer"
+                }
+              ]
+            }
+          },
+          "status": "500",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Add a beneficiary",
+      "request": {
+        "method": "POST",
+        "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/beneficiaries",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "beneficiaries"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Beneficiary saved",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Beneficiary saved",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "400",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "400",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "401",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "401",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "409",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "409",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "429",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "429",
+          "code": 429,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "500",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Add a beneficiary\n\nResponses:\n- 201: Beneficiary saved\n- 400: Response\n- 401: Response\n- 409: Response\n- 429: Response\n- 500: Response",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "500",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Read one beneficiary",
+      "request": {
+        "method": "GET",
+        "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "beneficiaries",
+            ":beneficiaryId"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 The beneficiary",
+          "originalRequest": {
+            "method": "GET",
+            "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "The beneficiary",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "400",
+          "originalRequest": {
+            "method": "GET",
+            "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "400",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "401",
+          "originalRequest": {
+            "method": "GET",
+            "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "401",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "404",
+          "originalRequest": {
+            "method": "GET",
+            "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "404",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "429",
+          "originalRequest": {
+            "method": "GET",
+            "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "429",
+          "code": 429,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "500",
+          "originalRequest": {
+            "method": "GET",
+            "description": "Read one beneficiary\n\nResponses:\n- 200: The beneficiary\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "500",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Remove a beneficiary",
+      "request": {
+        "method": "DELETE",
+        "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "beneficiaries",
+            ":beneficiaryId"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "204 Beneficiary removed",
+          "originalRequest": {
+            "method": "DELETE",
+            "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "Beneficiary removed",
+          "code": 204,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "400",
+          "originalRequest": {
+            "method": "DELETE",
+            "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "400",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "401",
+          "originalRequest": {
+            "method": "DELETE",
+            "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "401",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "404",
+          "originalRequest": {
+            "method": "DELETE",
+            "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "404",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "429",
+          "originalRequest": {
+            "method": "DELETE",
+            "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "429",
+          "code": 429,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "500",
+          "originalRequest": {
+            "method": "DELETE",
+            "description": "Remove a beneficiary\n\nResponses:\n- 204: Beneficiary removed\n- 400: Response\n- 401: Response\n- 404: Response\n- 429: Response\n- 500: Response",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/:beneficiaryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                ":beneficiaryId"
+              ]
+            }
+          },
+          "status": "500",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        }
+      ]
+    }
+  ]
+}
