@@ -68,6 +68,19 @@ services:
         strip_path: true
         preserve_host: false
         https_redirect_status_code: 426
+      - name: beneficiary-management-api-post-payments-v1-beneficiaries-verify
+        protocols:
+          - https
+          - http
+        methods:
+          - POST
+        hosts:
+          - httpbin.konghq.com
+        paths:
+          - /payments/v1/beneficiaries/verify
+        strip_path: true
+        preserve_host: false
+        https_redirect_status_code: 426
 
 ########################################################
 # PLUGINS

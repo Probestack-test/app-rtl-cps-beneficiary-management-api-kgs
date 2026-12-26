@@ -792,6 +792,72 @@
           "body": ""
         }
       ]
+    },
+    {
+      "name": "Check the account holder",
+      "request": {
+        "method": "POST",
+        "description": "Check the account holder\n\nResponses:\n- 200: Response\n- 400: The request is not valid",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/beneficiaries/verify",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "beneficiaries",
+            "verify"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Check the account holder\n\nResponses:\n- 200: Response\n- 400: The request is not valid",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                "verify"
+              ]
+            }
+          },
+          "status": "200",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        },
+        {
+          "name": "400 The request is not valid",
+          "originalRequest": {
+            "method": "POST",
+            "description": "Check the account holder\n\nResponses:\n- 200: Response\n- 400: The request is not valid",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beneficiaries/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beneficiaries",
+                "verify"
+              ]
+            }
+          },
+          "status": "The request is not valid",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        }
+      ]
     }
   ]
 }
